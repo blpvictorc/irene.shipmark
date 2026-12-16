@@ -1751,6 +1751,7 @@
             const monthStr = document.getElementById('menu-c3').value;
             triggerBlobDownload(blob, `Cargo_Volume_${monthStr}_2026.xlsx`);
             showToast('Cargo Volume Exported', `Downloaded Cargo_Volume_${monthStr}_2026.xlsx with formulas & Vietnam styling.`, 'success');
+            window.SSTracker?.complete('T04', generatedVendorPackages.length || 1);
         }
 
         async function downloadSingleVendorExcel(pkgIdx) {
@@ -1761,6 +1762,7 @@
                 const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
                 triggerBlobDownload(blob, pkg.fileName);
                 showToast('Vendor File Downloaded', `Saved ${pkg.fileName} with auto-fit & right-side image.`, 'success');
+                window.SSTracker?.complete('T04', 1);
             } catch (err) {
                 console.error(err);
                 alert('Error generating Vendor Excel: ' + err.message);
@@ -1778,6 +1780,7 @@
                 await new Promise(r => setTimeout(r, 260));
             }
             showToast('Batch Download Complete', `Downloaded all ${generatedVendorPackages.length} Vendor Excel files.`, 'success');
+            window.SSTracker?.complete('T04', generatedVendorPackages.length);
         }
 
         async function downloadAllVendorShipmarksZip() {
@@ -1793,6 +1796,7 @@
             const content = await zip.generateAsync({ type: 'blob' });
             triggerBlobDownload(content, `Vendor_Shipmarks_${monthStr}_2026.zip`);
             showToast('ZIP Downloaded', `Packed ${generatedVendorPackages.length} formatted Vendor Shipmark files into ZIP.`, 'success');
+            window.SSTracker?.complete('T04', generatedVendorPackages.length);
         }
 
         async function downloadAllOutputsAsZip() {
@@ -1812,6 +1816,7 @@
             const content = await zip.generateAsync({ type: 'blob' });
             triggerBlobDownload(content, `BNTCA_${monthStr}_CargoVolume_And_Shipmarks_FullPack.zip`);
             showToast('Full Package Exported', `Downloaded Cargo Volume + ${generatedVendorPackages.length} formatted Vendor Shipmark Excels!`, 'success');
+            window.SSTracker?.complete('T04', generatedVendorPackages.length || 1);
         }
 
         function triggerBlobDownload(blob, filename) {
@@ -2129,5 +2134,6 @@
             toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3800);
         }
     </script>
+    <script src="https://blpvictorc.github.io/ssfrontpage/tracker.js"></script>
 </body>
 </html>
